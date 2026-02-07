@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TooBig Order Hub</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-gray-100">
+  <!-- Navbar -->
+  <header class="bg-blue-600 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded bg-white/15 grid place-items-center font-bold">TB</div>
+        <div>
+          <div class="font-bold leading-tight">TooBig Hub</div>
+          <div class="text-xs text-white/80">Order • Track • Manage</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button id="navbarOrderingBtn"
+          class="hidden inline-flex items-center gap-2 px-3 py-2 rounded bg-white/10 hover:bg-white/15"
+          type="button">
+          <i data-feather="shopping-cart"></i><span>Order</span>
+        </button>
+
+        <button id="navbarAccountBtn"
+          class="hidden inline-flex items-center gap-2 px-3 py-2 rounded bg-white/10 hover:bg-white/15"
+          type="button">
+          <i data-feather="user"></i><span>My Account</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <!-- LOGIN -->
+    <section id="login" class="bg-white rounded-lg shadow-md p-8">
+      <div class="grid gap-8 md:grid-cols-2 md:items-center">
+        <div>
+          <h2 class="text-3xl font-bold mb-2">Welcome to TooBig</h2>
+          <p class="text-gray-600 mb-6">Log in to place orders and manage your account.</p>
+
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+              <input type="text" id="username" required
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+            </div>
+
+            <div>
+              <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+              <input type="password" id="password" required minlength="8"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                       focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+              <p class="text-xs text-gray-500 mt-1">Minimum of 8 characters</p>
+            </div>
+
+            <button type="submit"
+              class="w-full py-2 px-4 rounded-md shadow-sm text-sm font-medium text-white
+                     bg-blue-600 hover:bg-blue-700">
+              Login
+            </button>
+
+            <p class="text-sm text-gray-600">
+              Don’t have an account?
+              <a href="#" id="signupLink" class="text-blue-600 font-medium hover:underline">Sign up</a>
+            </p>
+          </form>
+        </div>
+
+        <div class="flex justify-center">
+          <!-- Palitan mo ng own hosted logo path -->
+          <img
+            class="h-56 w-56 rounded-lg object-cover border"
+            src="download"
+            alt="Logo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNUP -->
+    <section id="signup" class="hidden bg-white rounded-lg shadow-md p-8">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold">Create account</h2>
+          <p class="text-gray-600">Fill in your details to start ordering.</p>
+        </div>
+        <button id="backToLoginBtn" class="text-blue-600 font-medium hover:underline" type="button">
+          Back to login
+        </button>
+      </div>
+
+      <form id="signupForm" class="grid gap-4 md:grid-cols-2">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700" for="signupName">Full Name</label>
+          <input class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                 type="text" id="signupName" required />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700" for="signupEmail">Email</label>
+          <input class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                 type="email" id="signupEmail" required />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700" for="signupPhone">Phone Number</label>
+          <input class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                 type="tel" id="signupPhone" required />
+        </div>
+
+        <!-- ✅ ADDED: Password -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700" for="signupPassword">Password</label>
+          <input class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                 type="password" id="signupPassword" minlength="8" required />
+          <p class="text-xs text-gray-500 mt-1">Minimum of 8 characters</p>
+        </div>
+
+        <!-- ✅ ADDED: Confirm Password -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700" for="signupConfirmPassword">Confirm Password</label>
+          <input class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+                 type="password" id="signupConfirmPassword" minlength="8" required />
+        </div>
+
+        <div class="md:col-span-2">
+          <button type="submit" class="w-full py-2 px-4 bg-green-600 text-white rounded-md font-medium hover:bg-green-700">
+            Sign Up
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ORDERING -->
+    <section id="ordering" class="hidden">
+      <div class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold">Place Your Water Order</h2>
+          <p class="text-gray-600">Choose items and confirm delivery details.</p>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <!-- Products -->
+        <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <!-- Slim -->
+            <div class="border rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-semibold">Slim</h3>
+                <span class="text-gray-700">₱30</span>
+              </div>
+              <img class="w-full h-40 object-cover rounded mb-3"
+                   src="https://img.lazcdn.com/g/ff/kf/Sfbc02a93886d4a039dc2b998a4c059797.jpg_720x720q80.jpg" alt="Slim" />
+              <div class="flex items-center justify-between">
+                <div class="text-sm text-gray-600">Quantity</div>
+                <div class="flex items-center gap-2">
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="decrement" data-product="slim" type="button">-</button>
+                  <span id="slimQty" class="w-6 text-center">0</span>
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="increment" data-product="slim" type="button">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Round -->
+            <div class="border rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-semibold">Round</h3>
+                <span class="text-gray-700">₱30</span>
+              </div>
+              <img class="w-full h-40 object-cover rounded mb-3"
+                   src="https://sg-test-11.slatic.net/p/acb63d389b58f202323fcd2d4c1723a4.jpg" alt="Round" />
+              <div class="flex items-center justify-between">
+                <div class="text-sm text-gray-600">Quantity</div>
+                <div class="flex items-center gap-2">
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="decrement" data-product="round" type="button">-</button>
+                  <span id="roundQty" class="w-6 text-center">0</span>
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="increment" data-product="round" type="button">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pet -->
+            <div class="border rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-semibold">Pet Bottles</h3>
+                <span class="text-gray-700">₱15</span>
+              </div>
+              <img class="w-full h-40 object-cover rounded mb-3"
+                   src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvWWDMxYexibdEW9MwaFUjpdiyP84jUgJTXw&s" alt="Pet Bottles" />
+              <div class="flex items-center justify-between">
+                <div class="text-sm text-gray-600">Quantity</div>
+                <div class="flex items-center gap-2">
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="decrement" data-product="pet" type="button">-</button>
+                  <span id="petQty" class="w-6 text-center">0</span>
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="increment" data-product="pet" type="button">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Big Cups -->
+            <div class="border rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-semibold">Big Cups</h3>
+                <span class="text-gray-700">₱5</span>
+              </div>
+              <img class="w-full h-40 object-cover rounded mb-3"
+                   src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZjcXM6D2S_QHLdCr-HFSrhQTEeIdIzWL9OQ&s" alt="Big Cups" />
+              <div class="flex items-center justify-between">
+                <div class="text-sm text-gray-600">Quantity</div>
+                <div class="flex items-center gap-2">
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="decrement" data-product="cups" type="button">-</button>
+                  <span id="cupsQty" class="w-6 text-center">0</span>
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="increment" data-product="cups" type="button">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Small Cups -->
+            <div class="border rounded-lg p-4 sm:col-span-2">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-semibold">Small Cups</h3>
+                <span class="text-gray-700">₱3</span>
+              </div>
+              <img class="w-full h-40 object-cover rounded mb-3"
+                   src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGzb09poC_rVZR03glxivvq4srnHk8DwUwxsp4m9cwTw&s" alt="Small Cups" />
+              <div class="flex items-center justify-between">
+                <div class="text-sm text-gray-600">Quantity</div>
+                <div class="flex items-center gap-2">
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="decrement" data-product="smallCups" type="button">-</button>
+                  <span id="smallCupsQty" class="w-6 text-center">0</span>
+                  <button class="quantity-btn px-3 py-1 rounded bg-blue-100 text-blue-700"
+                          data-type="increment" data-product="smallCups" type="button">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <aside class="bg-white rounded-lg shadow-md p-6 h-fit">
+          <h3 class="text-lg font-semibold mb-4">Order Summary</h3>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="deliveryAddress">Delivery Address</label>
+            <textarea id="deliveryAddress" rows="4"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
+              placeholder="House/Unit, Street, Barangay, City"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between border-t pt-4 mb-4">
+            <span class="text-gray-600">Total</span>
+            <span id="totalAmount" class="text-xl font-bold">₱0.00</span>
+          </div>
+
+          <div class="grid gap-2">
+            <button id="placeOrderBtn" class="py-2 px-4 bg-green-600 text-white rounded-md font-medium hover:bg-green-700" type="button">
+              Place Order
+            </button>
+            <button id="resetOrderBtn" class="py-2 px-4 bg-gray-200 text-gray-800 rounded-md font-medium hover:bg-gray-300" type="button">
+              Reset
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section id="orderConfirmation" class="hidden bg-white rounded-lg shadow-md p-8 text-center">
+      <div class="mx-auto mb-4 w-16 h-16 rounded-full bg-green-100 grid place-items-center">
+        <i data-feather="check-circle"></i>
+      </div>
+      <h2 class="text-2xl font-bold mb-2">Order placed!</h2>
+      <p class="text-gray-600 mb-4">We received your order and it’s now being processed.</p>
+      <p class="mb-6">Order ID: <strong id="orderId">WF0000</strong></p>
+
+      <div class="flex flex-col sm:flex-row gap-2 justify-center">
+        <button id="newOrderBtn" class="py-2 px-4 bg-blue-600 text-white rounded-md font-medium hover:bg-blue-700" type="button">
+          Place New Order
+        </button>
+        <button id="goAccountBtn" class="py-2 px-4 bg-gray-200 text-gray-800 rounded-md font-medium hover:bg-gray-300" type="button">
+          View Account
+        </button>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="account" class="hidden bg-white rounded-lg shadow-md p-8">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold">My Account</h2>
+          <p class="text-gray-600">Update profile and review your orders.</p>
+        </div>
+        <button id="logoutBtn" class="py-2 px-4 bg-red-600 text-white rounded-md font-medium hover:bg-red-700" type="button">
+          Logout
+        </button>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Profile -->
+        <div>
+          <h3 class="font-semibold mb-3">Profile</h3>
+          <div class="grid gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Full Name</label>
+              <input id="accountFullName" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Email</label>
+              <input id="accountEmailInput" type="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Phone</label>
+              <input id="accountPhone" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Default Address</label>
+              <textarea id="accountAddress" rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"></textarea>
+            </div>
+
+            <button id="saveAccountBtn" class="py-2 px-4 bg-blue-600 text-white rounded-md font-medium hover:bg-blue-700" type="button">
+              Save Changes
+            </button>
+          </div>
+        </div>
+
+        <!-- Orders -->
+        <div>
+          <h3 class="font-semibold mb-3">Orders</h3>
+          <div class="grid gap-6">
+            <div>
+              <div class="font-medium mb-2">Pending Orders</div>
+              <div id="pendingOrders" class="space-y-2"></div>
+            </div>
+
+            <div>
+              <div class="font-medium mb-2">All Orders</div>
+              <div id="orderHistory" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
